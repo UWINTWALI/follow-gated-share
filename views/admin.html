@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My hooks</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Log in</h1>
+  <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+  <button>Log in</button>
+  <p class="msg" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <header><h1>My hooks</h1><button id="new" type="button">New hook</button><button id="logout" class="quiet" type="button">Log out</button></header>
+  <nav id="list" aria-label="Hooks"></nav>
+  <div class="cols">
+    <form id="edit">
+      <div id="stats"></div>
+      <fieldset><legend>Message</legend>
+        <label>Headline <small>Press Enter for a new line</small><textarea name="headline" rows="3" maxlength="200" required></textarea></label>
+        <label>Crossed-out line <input name="struck" maxlength="80"></label>
+        <label>Highlighted line <input name="highlight" maxlength="80"></label>
+        <label>Short description <textarea name="subtext" rows="2" maxlength="400"></textarea></label>
+      </fieldset>
+      <fieldset><legend>X and link</legend>
+        <label>Your X username <input name="handle" required></label>
+        <label>Your X post link <small>Optional. Add it after posting, and only that post's link will be accepted. If empty, any post of yours works.</small><input name="postUrl" placeholder="https://x.com/you/status/…"></label>
+        <label>Page address <small>Example: ai-tools</small><input name="slug" required></label>
+        <label>Opens for everyone on <small>Optional. Shows a countdown. When it ends, the tools open without the steps.</small><input name="deadline" type="datetime-local"></label>
+      </fieldset>
+      <fieldset><legend>Tools to unlock</legend><div id="tools"></div><button id="addTool" class="quiet" type="button">Add tool</button></fieldset>
+      <fieldset><legend>Look</legend>
+        <label>Colour<input name="accent" type="color"></label>
+        <label>Picture <small>Optional. Replaces the book, and shows in the preview when you share the link on X. PNG, JPG or WebP, up to 4 MB.</small><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button id="noImage" class="quiet" type="button">Remove picture</button>
+        <label>Book: top text <input name="coverTop" maxlength="60"></label>
+        <label>Book: title <input name="coverTitle" maxlength="80"></label>
+        <label>Book: bottom text <input name="coverBottom" maxlength="80"></label>
+      </fieldset>
+      <div class="actions"><button>Save</button><button id="copy" class="quiet" type="button">Copy page link</button><button id="home" class="quiet" type="button">Use as home page</button><button id="del" class="danger" type="button">Delete</button><p id="msg" class="msg" role="status"></p></div>
+    </form>
+    <section class="preview"><h2>Preview <small>updates when you save</small></h2><iframe id="frame" title="Page preview"></iframe></section>
+  </div>
+</div>
+<script src="/static/admin.js"></script>
+</body>
+</html>

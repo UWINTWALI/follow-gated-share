@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+{{image}}
+<meta name="twitter:card" content="{{card}}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/static/landing.css?v={{version}}">
+<style>:root { --accent: {{accent}}; --accent-ink: {{ink}}; }</style>
+</head>
+<body>
+<main>
+  <section class="pitch">
+    <h1>{{headline}}</h1>
+    {{struck}}
+    {{highlight}}
+    {{subtext}}
+  </section>
+
+  <div class="cover">{{cover}}</div>
+
+  <section class="card gold">
+    <div id="timer" class="timer" hidden>
+      <span>Opens for everyone in</span>
+      <div class="clock" role="timer">
+        <div class="gold"><b id="hours"></b>hours</div>
+        <div class="gold"><b id="minutes"></b>min</div>
+        <div class="gold"><b id="seconds"></b>sec</div>
+      </div>
+    </div>
+
+    <div id="progress">
+      <div class="bars"><i></i><i></i></div>
+      <div class="counts"><span id="step-number"></span><span id="steps-done"></span></div>
+    </div>
+
+    <!-- landing.js shows one of these three at a time. -->
+    <form id="step-link" hidden novalidate>
+      <h2>Copy the post link</h2>
+      <p>Go back to the X post you came from, tap Share, then Copy link, and paste it below.</p>
+      <label for="link">X post link</label>
+      <input id="link" type="url" autocomplete="off" placeholder="https://x.com/{{handle}}/status/…" aria-describedby="link-error">
+      <p id="link-error" class="error" role="alert"></p>
+      <button>Continue <kbd>Enter</kbd></button>
+    </form>
+
+    <div id="step-follow" hidden>
+      <h2 tabindex="-1">Follow @{{handle}}</h2>
+      <p>Follow on X, then come back to this page to open the tools.</p>
+      <a id="follow" class="button" target="_blank" rel="noopener" href="https://x.com/intent/follow?screen_name={{handle}}">Follow @{{handle}} on X</a>
+      <button id="unlock" class="dark" disabled>I followed, open the tools</button>
+      <p id="unlock-error" class="error" role="alert"></p>
+    </div>
+
+    <div id="step-tools" hidden>
+      <h2 tabindex="-1">Your tools are open</h2>
+      <p>Free to use. This browser will remember you.</p>
+      <ul id="tools"></ul>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="state">{{state}}</script>
+<script type="module" src="/static/landing.js?v={{version}}"></script>
+</body>
+</html>
