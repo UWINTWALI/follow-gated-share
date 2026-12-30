@@ -63,3 +63,10 @@ Use the same variables and start it with `npm start`.
 - Tool links are hidden until unlock, but anyone who has a link can share it.
 
 Run the tests with `npm test`.
+
+
+
+```
+Resume this session with:
+claude --resume af6908ff-9022-46f3-9d2f-690f51ed2579
+```
