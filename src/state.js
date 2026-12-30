@@ -1,7 +1,7 @@
 /**
  * Reads the app's data through a very short cache.
  *
- * Several copies of the app can run at once (Vercel starts them as needed), so storage
+ * Several copies of the app can run at once (Netlify and Vercel start them as needed), so storage
  * is always the truth. Memory only saves a busy post from one database read per view.
  */
 import { sampleData } from './hook.js';

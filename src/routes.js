@@ -22,8 +22,8 @@ export function createRequestHandler({ state, storage }) {
   const slugsExcept = (data, id) => data.hooks.filter(h => h.id !== id).map(h => h.slug);
 
   /**
-   * Counts one visit or step. Awaited before replying, because Vercel may pause the app
-   * as soon as the reply is sent. A failed count must never break the visitor's page.
+   * Counts one visit or step. Awaited before replying, because Netlify and Vercel may
+   * pause the app as soon as the reply is sent. A failed count must never break the visitor's page.
    */
   async function count(hook, key) {
     try { await storage.addCount(hook.id, key); } catch (error) { console.error('Could not save a count:', error.message); }
@@ -42,7 +42,7 @@ export function createRequestHandler({ state, storage }) {
     send(res, 200, { ok: true }, { 'Set-Cookie': sessions.logIn(req) });
   }
 
-  /** The browser uploads straight to storage: Vercel refuses requests over 4.5 MB. */
+  /** The browser uploads straight to storage: Netlify and Vercel refuse large requests. */
   async function startImageUpload(req, res) {
     const { type, size } = await readJson(req);
     const extension = Object.hasOwn(IMAGE_EXTENSIONS, type) && IMAGE_EXTENSIONS[type];

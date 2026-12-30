@@ -1,0 +1,10 @@
+# Files in public/ are served directly. netlify/functions/app.mjs answers everything else.
+[build]
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  # Read from disk by the app, so the bundler can't find them by itself.
+  included_files = ["views/**", "public/static/**"]

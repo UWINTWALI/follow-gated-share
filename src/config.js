@@ -1,8 +1,15 @@
 /** Settings read once from the environment. See README.md for what each one does. */
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+// Some hosts bundle the code into one file elsewhere, so look for the folder that has the views.
+const root = [
+  path.dirname(path.dirname(fileURLToPath(import.meta.url))),
+  process.env.LAMBDA_TASK_ROOT,
+  process.cwd(),
+].find(dir => dir && fs.existsSync(path.join(dir, 'views', 'landing.html')));
+if (!root) throw new Error('The views folder is missing from this deployment.');
 
 export const config = {
   port: Number(process.env.PORT ?? 3000),

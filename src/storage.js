@@ -154,10 +154,10 @@ export function supabaseStorage(url, key) {
   };
 }
 
-export function openStorage(dir) {
-  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key, VERCEL } = process.env;
+export function openStorage(dir, allowLocalFiles = true) {
+  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
   if (url && key) return supabaseStorage(url, key);
   if (url || key) throw new Error('Set both SUPABASE_URL and SUPABASE_SECRET_KEY, or neither.');
-  if (VERCEL) throw new Error('Vercel cannot keep local files. Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
+  if (!allowLocalFiles) throw new Error('This host cannot keep local files. Set SUPABASE_URL and SUPABASE_SECRET_KEY.');
   return fileStorage(dir);
 }

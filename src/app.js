@@ -4,8 +4,9 @@ import { createRequestHandler } from './routes.js';
 import { createState } from './state.js';
 import { openStorage } from './storage.js';
 
-export function createApp() {
-  const storage = openStorage(config.dataDir);
+/** @param {{allowLocalFiles?: boolean}} options false on hosts that don't keep files */
+export function createApp({ allowLocalFiles = true } = {}) {
+  const storage = openStorage(config.dataDir, allowLocalFiles);
   const state = createState(storage);
   return { storage, state, handler: createRequestHandler({ state, storage }) };
 }

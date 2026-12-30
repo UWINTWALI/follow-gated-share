@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -14,7 +13,8 @@ const { server } = await import('../server.js');
 const { parsePost } = await import('../src/hook.js');
 const { createState } = await import('../src/state.js');
 const { fileStorage, openStorage } = await import('../src/storage.js');
-const { default: vercelHandler } = await import('../api/index.js');
+const { createApp } = await import('../src/app.js');
+const { toFetchHandler } = await import('../src/fetch-adapter.js');
 if (!server.listening) await new Promise(r => server.once('listening', r));
 const base = `http://localhost:${server.address().port}`;
 test.after(() => { server.closeAllConnections(); server.close(); });
@@ -102,17 +102,21 @@ test('visitors still get the page while storage is down', async () => {
   storage.load = async () => { throw new Error('down (expected in this test)'); };
   assert.equal(await copy.read(), good);
 });
-test('the Vercel entry point serves the app', async () => {
-  const vercel = http.createServer(vercelHandler).listen(0);
-  try {
-    const address = `http://localhost:${vercel.address().port}`;
-    assert.match(await (await fetch(address + '/demo')).text(), /id="step-link"/);
-    assert.equal((await fetch(address + '/admin')).status, 200);
-  } finally { vercel.closeAllConnections(); vercel.close(); }
+test('works on hosts that use web requests, such as Netlify', async () => {
+  const handle = toFetchHandler(createApp().handler);
+  const site = 'https://site.example';
+  const logIn = password => handle(new Request(`${site}/api/admin/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }),
+  }));
+  const page = await handle(new Request(`${site}/demo`));
+  assert.equal(page.status, 200);
+  assert.ok((await page.text()).includes('content="https://site.example/demo"'));
+  assert.equal(await (await handle(new Request(`${site}/demo`, { method: 'HEAD' }))).text(), '');
+  assert.equal((await logIn('no')).status, 401);
+  assert.match((await logIn('test-pass')).headers.get('set-cookie'), /^admin=.*; Secure$/);
 });
-test('Vercel without Supabase settings fails with a clear message', () => {
-  process.env.VERCEL = '1';
-  try { assert.throws(() => openStorage(process.env.DATA_DIR), /Set SUPABASE_URL/); } finally { delete process.env.VERCEL; }
+test('hosts without file storage need the Supabase settings', () => {
+  assert.throws(() => openStorage(process.env.DATA_DIR, false), /Set SUPABASE_URL/);
 });
 test('password guessing is limited, even in parallel', async () => {
   const guesses = await Promise.all(Array.from({ length: 30 }, () => call('POST', '/api/admin/login', { password: 'no' })));

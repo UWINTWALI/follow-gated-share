@@ -16,6 +16,12 @@ For a new Supabase project, run `supabase.sql` in its SQL Editor. To copy local 
 
 ## Putting it online
 
+### Netlify
+
+1. Run `supabase.sql` in Supabase, including after an update that changes it.
+2. Push to GitHub, then import the repository in Netlify. `netlify.toml` holds the build settings.
+3. Add the environment variables listed under Vercel below, then deploy again.
+
 ### Vercel
 
 1. Run `supabase.sql` in Supabase, including after an update that changes it.
@@ -37,7 +43,9 @@ Use the same variables and start it with `npm start`.
 | File | Job |
 |---|---|
 | `server.js` | Starts the app on your computer or an ordinary host |
+| `netlify/functions/app.mjs` | Starts the app on Netlify |
 | `api/index.js` | Starts the app on Vercel |
+| `src/fetch-adapter.js` | Lets the app run on Netlify's request format |
 | `src/app.js` | Wires the parts together |
 | `src/config.js` | Reads settings from the environment |
 | `src/routes.js` | Maps requests to actions |
